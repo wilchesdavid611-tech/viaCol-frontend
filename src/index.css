@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --role-primary: #1D4ED8;
+    --role-primary-hover: #1E40AF;
+    --role-soft-bg: #EFF6FF;
+    --role-soft-text: #1D4ED8;
+    --role-border: #BFDBFE;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #F8FAFC;
+    color: #0F172A;
+    margin: 0;
+  }
+
+  .dark body {
+    background-color: #0B1120;
+    color: #F1F5F9;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Leaflet overrides for crisp ViaCol transit overlays */
+.leaflet-container {
+  font-family: var(--font-body);
+  background: #e6eef5;
+  z-index: 1;
+}
+
+.viacol-map-dark .leaflet-tile-pane {
+  filter: brightness(0.68) invert(1) contrast(1.1) hue-rotate(195deg) saturate(0.45);
+}
+
+.viacol-map-dark .leaflet-container {
+  background: #0F172A;
+}
+
+.viacol-bus-marker,
+.viacol-stop-marker {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18);
+  padding: 0;
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+}
+
+/* Safe area padding for mobile bottom navigation */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Smooth confirmation & box-office transition animations */
+@keyframes viacolFadeScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes viacolCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes viacolBannerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes viacolSeatSoldFlash {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.18);
+  }
+}
+
+.viacol-fade-scale-in {
+  animation: viacolFadeScaleIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.viacol-check-pop {
+  animation: viacolCheckPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.viacol-banner-slide-in {
+  animation: viacolBannerSlideIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.viacol-seat-sold-flash {
+  animation: viacolSeatSoldFlash 850ms ease-in-out 3;
+}
+
+/* Print styling for Digital QR Ticket PDF export */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}
+

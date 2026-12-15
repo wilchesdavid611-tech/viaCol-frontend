@@ -1,0 +1,10 @@
+{
+  "name": "Remix ViaCol — Sabana Transit",
+  "description": "Plataforma de movilidad intermunicipal para el corredor Facatativá – Madrid – Mosquera – Funza – Bogotá Calle 13 con mapa GPS en vivo, alertas viales comunitarias, compra de sillas con código QR y consolas de operación.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
